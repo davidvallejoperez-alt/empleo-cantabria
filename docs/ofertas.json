@@ -3,16 +3,16 @@
  "resumen": "0 nuevas hoy · 30 activas",
  "registro": [
   "EMCAN: 1",
-  "InfoJobs administrativo: 0",
-  "InfoJobs auxiliar-administrativo: 0",
-  "InfoJobs recepcionista: 0",
-  "InfoJobs secretaria: 0",
-  "InfoJobs back-office: 0",
-  "InfoJobs grabador-datos: 0",
-  "InfoJobs gestor-documental: 0",
-  "InfoJobs reprografia: 0",
-  "InfoJobs salud-ambiental: 0",
-  "BOE: 0"
+  "InfoJobs administrativo: página sin ofertas (posible bloqueo)",
+  "InfoJobs auxiliar-administrativo: página sin ofertas (posible bloqueo)",
+  "InfoJobs recepcionista: página sin ofertas (posible bloqueo)",
+  "InfoJobs secretaria: página sin ofertas (posible bloqueo)",
+  "InfoJobs back-office: página sin ofertas (posible bloqueo)",
+  "InfoJobs grabador-datos: página sin ofertas (posible bloqueo)",
+  "InfoJobs gestor-documental: página sin ofertas (posible bloqueo)",
+  "InfoJobs reprografia: página sin ofertas (posible bloqueo)",
+  "InfoJobs salud-ambiental: página sin ofertas (posible bloqueo)",
+  "BOE: 1"
  ],
  "ofertas": [
   {
@@ -188,22 +188,23 @@
   },
   {
    "id": "boe-BOE-A-2026-25667",
-   "titulo": "Auxiliar Administrativo (C2) – 1 plaza, concurso-oposición",
+   "titulo": "Una plaza de Auxiliar Administrativo/a (concurso-oposición)",
    "empresa": "Ayuntamiento de Bareyo",
    "localidad": "Bareyo",
    "url": "https://www.boe.es/boe/dias/2026/12/07/pdfs/BOE-A-2026-25667.pdf",
    "fecha": "2026-12-07",
-   "contrato": "Funcionario/a",
+   "contrato": "Empleo público",
    "jornada": "",
    "salario": "",
-   "descripcion": "Anuncio en el BOE del 7/12/2026. Solicitudes: 20 días hábiles desde el día siguiente a la publicación en el BOE. Bases completas en el BOC.",
+   "descripcion": "En el «Boletín Oficial de Cantabria» número 224, de 20 de noviembre de 2026, se han publicado las bases que han de regir la convocatoria para proveer: Una plaza de Auxiliar Administrativo/a , perteneciente a la escala de Administración General, subescala Auxiliar y clase Auxiliar, por el sistema de concurso-oposición, en turno libre. El plazo de presentación de solicitudes será de veinte días…",
    "categoria": "Empleo público",
    "fuente": "BOE / BOC",
    "tipo": "publica",
    "email": "",
    "plazo": "20 días hábiles desde el 08/12/2026",
    "anadida": "2026-12-09",
-   "activa": true
+   "activa": true,
+   "visto": "2026-12-09"
   },
   {
    "id": "ij-07d128b3d04992948f5524aa2df576",
