@@ -11,6 +11,7 @@ Escribe docs/ofertas.json conservando las ofertas ya conocidas.
 import datetime as dt
 import html
 import json
+import os
 import re
 import sys
 import time
@@ -114,7 +115,42 @@ def salario_ij(s):
     return f"{rango} {'€ ' if per != '€/hora' else ''}{per}".strip()
 
 
+def infojobs_api(log):
+    """API oficial de InfoJobs (developer.infojobs.net) si hay credenciales."""
+    cid, sec = os.environ.get("INFOJOBS_CLIENT_ID"), os.environ.get("INFOJOBS_CLIENT_SECRET")
+    if not cid or not sec:
+        return None
+    res = []
+    for q in ["administrativo", "auxiliar administrativo", "recepcionista", "secretaria", "back office",
+              "grabador de datos", "gestor documental", "reprografia", "salud ambiental"]:
+        try:
+            r = requests.get("https://api.infojobs.net/api/9/offer", auth=(cid, sec), timeout=30,
+                             params={"province": "cantabria", "q": q, "maxResults": 50, "sinceDate": "_7_DAYS"})
+            r.raise_for_status()
+            ofertas = r.json().get("offers", [])
+        except Exception as e:
+            log.append(f"InfoJobs API {q}: error {e.__class__.__name__}")
+            continue
+        for o in ofertas:
+            texto = f"{o.get('title', '')} {o.get('requirementMin', '')}"
+            if not encaja(texto):
+                continue
+            res.append(dict(
+                id="ij-" + str(o.get("id")), titulo=o.get("title", "").strip(),
+                empresa=(o.get("author") or {}).get("name", ""), localidad=o.get("city", ""),
+                url=(o.get("link") or "").split("?")[0], fecha=(o.get("published") or "")[:10],
+                contrato=(o.get("contractType") or {}).get("value", ""), jornada=(o.get("workDay") or {}).get("value", ""),
+                salario=o.get("salaryDescription", ""), descripcion=corta(o.get("requirementMin")),
+                categoria=categoria(texto), fuente="InfoJobs", tipo="privada", email="", plazo=""))
+        time.sleep(1)
+    log.append(f"InfoJobs API: {len(res)}")
+    return res
+
+
 def infojobs(log):
+    api = infojobs_api(log)
+    if api is not None:
+        return api
     res = []
     for kw in KW_INFOJOBS:
         url = f"https://www.infojobs.net/ofertas-trabajo/cantabria/{kw}"
@@ -128,6 +164,10 @@ def infojobs(log):
             time.sleep(4)
             continue
         n = 0
+        if '{\\"code\\":\\"' not in r.text and '{"code":"' not in r.text:
+            log.append(f"InfoJobs {kw}: página sin ofertas (posible bloqueo)")
+            time.sleep(4)
+            continue
         for o in objetos_code(r.text):
             if not o.get("title") or not o.get("link"):
                 continue
@@ -228,10 +268,10 @@ def detalle_emcan(url):
 
 # ---------------------------------------------------------------- BOE
 PUESTOS_PUBLICOS = re.compile(r"auxiliar administrativ|administrativ|ordenanza|conserje|"
-                              r"salud ambiental|archiv|recepcion", re.I)
+                              r"salud ambiental|archiv|recepcion|subalterno", re.I)
 
 
-def boe(log, dias=4):
+def boe(log, dias=5):
     res = []
     for k in range(dias):
         d = HOY - dt.timedelta(days=k)
@@ -246,20 +286,35 @@ def boe(log, dias=4):
         for it in recorrer_items(data):
             tit = it.get("titulo", "")
             n = norm(tit)
-            if "(cantabria)" not in n or not PUESTOS_PUBLICOS.search(n) or "promocion interna" in n:
+            if "(cantabria)" not in n or "convocatoria" not in n:
                 continue
             ident = it.get("identificador", "")
-            pdf = (it.get("url_pdf") or {})
+            try:
+                t = S.get(f"https://www.boe.es/diario_boe/txt.php?id={ident}", timeout=30).text
+            except requests.RequestException:
+                continue
+            m = re.search(r'id="textoxslt"[^>]*>(.*?)</div>', t, re.S)
+            texto = html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", m.group(1) if m else t))).strip()
+            nt = norm(texto)
+            if not PUESTOS_PUBLICOS.search(nt) or "promocion interna" in nt:
+                continue
+            plaza = re.search(r"proveer:?\s*(.*?)(?:,\s*pertenecient|,\s*por el sistema|\.\s)", texto, re.I)
+            plaza = plaza.group(1).strip() if plaza else "Convocatoria de empleo público"
+            sistema = re.search(r"por el sistema de ([\w\-ó]+(?:-[\w]+)?)", texto, re.I)
+            org = re.search(r"(Ayuntamiento de [^,(]+|Mancomunidad [^,(]+|Gobierno de Cantabria|Universidad de Cantabria|Junta Vecinal [^,(]+)", tit)
+            pdf = it.get("url_pdf") or {}
             pdf = pdf.get("texto") if isinstance(pdf, dict) else pdf
-            org = re.search(r"(Ayuntamiento de [^,(]+|Mancomunidad [^,(]+|Gobierno de Cantabria|Universidad de Cantabria)", tit)
             res.append(dict(
-                id="boe-" + ident, titulo=corta(tit, 220), empresa=org.group(1).strip() if org else "Administración pública",
+                id="boe-" + ident, titulo=corta(plaza[:1].upper() + plaza[1:] + (f" ({sistema.group(1)})" if sistema else ""), 200),
+                empresa=org.group(1).strip() if org else "Administración pública",
                 localidad=(org.group(1).replace("Ayuntamiento de ", "") if org else "Cantabria").strip(),
-                url=pdf or f"https://www.boe.es/diario_boe/txt.php?id={ident}", fecha=d.isoformat(),
+                url=pdf or it.get("url_html") or f"https://www.boe.es/diario_boe/txt.php?id={ident}", fecha=d.isoformat(),
                 contrato="Empleo público", jornada="", salario="",
-                descripcion="Anuncio publicado en el BOE. El plazo de solicitudes suele ser de 20 días hábiles desde el día siguiente a la publicación; las bases completas están en el BOC.",
-                categoria="Empleo público", fuente="BOE / BOC", tipo="publica", email="",
-                plazo=f"Normalmente 20 días hábiles desde el {(d + dt.timedelta(days=1)):%d/%m/%Y}"))
+                descripcion=corta(texto, 400), categoria="Empleo público", fuente="BOE / BOC", tipo="publica", email="",
+                plazo=(f"20 días hábiles desde el {(d + dt.timedelta(days=1)):%d/%m/%Y}" if "veinte dias habiles" in nt
+                       else f"20 días naturales desde el {(d + dt.timedelta(days=1)):%d/%m/%Y}" if "veinte dias naturales" in nt
+                       else "Ver anuncio")))
+            time.sleep(1)
     log.append(f"BOE: {len(res)}")
     return res
 
