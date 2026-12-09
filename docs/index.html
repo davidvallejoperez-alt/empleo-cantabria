@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Empleo Cantabria</title>
+<meta name="description" content="Ofertas de empleo en Cantabria para perfiles administrativos, con seguimiento de candidaturas.">
+<meta name="robots" content="noindex">
+<meta name="author" content="David Vallejo Pérez (david.vallejoperez@emeal.nttdata.com)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: claro y de trabajo, como una buena hoja de seguimiento
+   IDEA: el tablón de anuncios de una oficina de empleo, con su sello de "enviado"
+   PICTURE: la propia lista de ofertas, con su checklist siempre visible
+   COLOUR and TYPE: blanco y rojo de la bandera de Cantabria, tinta casi negra; Figtree
+   LAYOUT: cabecera roja con contadores, barra de filtros, una columna de tarjetas */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121214);--ink:light-dark(#17171a,#f1f1f3);--mut:light-dark(#5d5d66,#a6a6b0);--line:light-dark(#e4e4e8,#2c2c31);--card:light-dark(#ffffff,#1a1a1e);--red:#c8102e;--redink:light-dark(#a50d26,#ff6b81);--soft:light-dark(#fbeef0,#2a1519);--ok:light-dark(#0b7a43,#4fd18b);--oksoft:light-dark(#e7f6ee,#11291d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3vw,40px) max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+header{background:var(--red);color:#fff}
+header h1{font-size:clamp(30px,4.5vw,46px);line-height:1.05;margin:0 0 6px;font-weight:800;text-wrap:balance}
+header p{margin:0;opacity:.92;max-width:62ch}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:22px}
+.stat{background:rgba(255,255,255,.12);border-radius:10px;padding:12px 14px}
+.stat b{display:block;font-size:clamp(24px,3.5vw,34px);line-height:1.1;font-weight:800}
+.stat span{font-size:14px;opacity:.9}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px max(5vw,16px)}
+input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px 11px;min-height:44px}
+input[type=search]{flex:1 1 220px}
+textarea{width:100%;min-height:64px;resize:vertical}
+button,.btn{font:inherit;font-size:15px;font-weight:600;min-height:44px;padding:9px 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn.pri{background:var(--red);border-color:var(--red);color:#fff}
+button:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--redink);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border-radius:999px;padding:6px 12px;min-height:36px;font-size:14px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.meta-line{font-size:14px;color:var(--mut);margin:10px 0 0}
+.list{display:grid;gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:16px}
+.card.done{border-color:var(--ok)}
+.card.off{opacity:.55}
+.card h3{margin:0;font-size:19px;line-height:1.25}
+.card h3 a{color:inherit}
+.sub{color:var(--mut);font-size:15px;margin:3px 0 8px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.tag{font-size:13px;background:var(--soft);color:var(--redink);border-radius:6px;padding:2px 8px;white-space:nowrap}
+.tag.g{background:light-dark(#f1f1f4,#26262b);color:var(--mut)}
+.tag.new{background:var(--red);color:#fff}
+.desc{margin:0 0 10px;font-size:15px}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.mail{font-size:14px;color:var(--mut);margin-top:6px;overflow-wrap:anywhere}
+.check{border-left:1px solid var(--line);padding-left:16px;display:grid;gap:8px;align-content:start}
+.tick{display:flex;gap:10px;align-items:flex-start;cursor:pointer;min-height:44px;padding:6px 8px;border-radius:8px}
+.tick input{width:22px;height:22px;min-height:0;margin:2px 0 0;accent-color:var(--ok);flex:none}
+.tick.on{background:var(--oksoft)}
+.tick small{display:block;color:var(--mut);font-size:13px}
+.prompt{background:var(--soft);border-radius:8px;padding:10px 12px;font-size:14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+details.notes summary{cursor:pointer;font-size:14px;color:var(--mut);min-height:32px}
+.empty{padding:40px 0;text-align:center;color:var(--mut)}
+.note{font-size:14px;color:var(--mut)}
+#perfil{border:1px solid var(--line);border-radius:12px;padding:6px 16px;margin-bottom:18px}
+#perfil summary{font-weight:600;cursor:pointer;min-height:44px;display:flex;align-items:center}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:8px 0 14px}
+.grid2 label{display:grid;gap:4px;font-size:14px;color:var(--mut)}
+.grid2 .full{grid-column:1/-1}
+#status{font-size:14px;color:var(--mut)}
+footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
+@media(max-width:720px){.card{grid-template-columns:minmax(0,1fr)}.check{border-left:0;border-top:1px solid var(--line);padding:12px 0 0}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.grid2{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:no-preference){.card{transition:border-color .2s,opacity .2s}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+  <h1>Ofertas de empleo en Cantabria</h1>
+  <p>Ofertas de administrativo, auxiliar, recepción, secretaría, back office, gestión documental, grabación de datos y salud ambiental, revisadas cada mañana en InfoJobs, EMCAN y el BOE.</p>
+  <div class="stats">
+    <div class="stat"><b id="sNew">–</b><span>nuevas hoy</span></div>
+    <div class="stat"><b id="sPend">–</b><span>pendientes</span></div>
+    <div class="stat"><b id="sCv">–</b><span>CV enviados</span></div>
+    <div class="stat"><b id="sOpt">–</b><span>he optado</span></div>
+  </div>
+</div></header>
+
+<div class="bar"><div class="wrap">
+  <input type="search" id="q" placeholder="Buscar puesto, empresa o localidad" aria-label="Buscar">
+  <select id="fCat" aria-label="Categoría"><option value="">Todas las categorías</option></select>
+  <select id="fSrc" aria-label="Fuente"><option value="">Todas las fuentes</option></select>
+  <div class="chips" id="fEst" role="group" aria-label="Estado">
+    <button class="chip" data-v="pend" aria-pressed="true">Pendientes</button>
+    <button class="chip" data-v="cv" aria-pressed="false">CV enviado</button>
+    <button class="chip" data-v="opt" aria-pressed="false">He optado</button>
+    <button class="chip" data-v="desc" aria-pressed="false">Descartadas</button>
+    <button class="chip" data-v="all" aria-pressed="false">Todas</button>
+  </div>
+</div></div>
+
+<main class="band"><div class="wrap">
+  <details id="perfil">
+    <summary>Mis datos para el correo de candidatura</summary>
+    <p class="note">Se usan para preparar el mensaje cuando la oferta pide el CV por correo. Recuerda adjuntar el CV en tu programa de correo antes de enviarlo.</p>
+    <form id="pf" class="grid2">
+      <label>Nombre<input id="pNom" autocomplete="name"></label>
+      <label>Teléfono<input id="pTel" autocomplete="tel"></label>
+      <label>Correo<input id="pMail" type="email" autocomplete="email"></label>
+      <label>Enlace al CV (opcional)<input id="pCv" type="url" placeholder="https://"></label>
+      <label class="full">Mensaje (usa {puesto}, {empresa} y {ref})<textarea id="pMsg" rows="6"></textarea></label>
+      <div class="full"><button class="btn pri" type="submit">Guardar mis datos</button> <span id="pOk" class="note"></span></div>
+    </form>
+  </details>
+  <p id="status" role="status">Cargando ofertas…</p>
+  <div class="list" id="list"></div>
+</div></main>
+
+<footer class="band"><div class="wrap" id="foot">Fuentes: InfoJobs, EMCAN (Servicio Cántabro de Empleo), BOE y BOC. Los enlaces abren la oferta original.</div></footer>
+
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.47.10/dist/umd/supabase.min.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safeUrl=u=>/^https:\/\//.test(String(u||''))?String(u):'';
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const fmt=s=>{if(!s)return '';const [y,m,d]=String(s).slice(0,10).split('-');return d&&m?d+'/'+m+'/'+y:s};
+const DEF_MSG='Buenos días:\n\nMe pongo en contacto con ustedes para presentar mi candidatura a la oferta de {puesto}{ref}. Les adjunto mi currículum y quedo a su disposición para ampliar cualquier información o concertar una entrevista.\n\nUn saludo,\n{nombre}\n{telefono}';
+let db=null, OF={}, ES={}, PERF={}, META={}, filt='pend', pending=null, loaded=false;
+
+function cats(){const c=new Set(),f=new Set();Object.values(OF).forEach(o=>{if(o.categoria)c.add(o.categoria);if(o.fuente)f.add(o.fuente)});
+  const fill=(sel,set,lab)=>{const v=sel.value;sel.innerHTML='<option value="">'+lab+'</option>'+[...set].sort().map(x=>'<option>'+esc(x)+'</option>').join('');sel.value=v};
+  fill($('#fCat'),c,'Todas las categorías');fill($('#fSrc'),f,'Todas las fuentes')}
+
+function state(id){return ES[id]||{}}
+function render(){
+  const q=$('#q').value.trim().toLowerCase(), cat=$('#fCat').value, src=$('#fSrc').value, t=today();
+  const all=Object.values(OF).filter(o=>o.activa!==false);
+  let nNew=0,nP=0,nC=0,nO=0;
+  all.forEach(o=>{const s=state(o.id);if(o.anadida===t)nNew++;if(s.cv)nC++;if(s.opt)nO++;if(!s.cv&&!s.opt&&!s.desc)nP++});
+  $('#sNew').textContent=nNew;$('#sPend').textContent=nP;$('#sCv').textContent=nC;$('#sOpt').textContent=nO;
+  const rows=all.filter(o=>{const s=state(o.id);
+    if(filt==='pend'&&(s.cv||s.opt||s.desc))return false;
+    if(filt==='cv'&&!s.cv)return false; if(filt==='opt'&&!s.opt)return false; if(filt==='desc'&&!s.desc)return false;
+    if(cat&&o.categoria!==cat)return false; if(src&&o.fuente!==src)return false;
+    if(q&&!(o.titulo+' '+o.empresa+' '+o.localidad+' '+o.descripcion).toLowerCase().includes(q))return false;
+    return true}).sort((a,b)=>(b.anadida||'').localeCompare(a.anadida||'')||(b.fecha||'').localeCompare(a.fecha||''));
+  $('#list').innerHTML=rows.length?rows.map(card).join(''):'<div class="empty">'+(loaded?'No hay ofertas con estos filtros.':'')+'</div>';
+}
+function card(o){
+  const s=state(o.id), u=safeUrl(o.url), t=today();
+  const tags=[o.anadida===t?'<span class="tag new">Nueva</span>':'', '<span class="tag">'+esc(o.categoria)+'</span>', '<span class="tag g">'+esc(o.fuente)+'</span>',
+    o.salario?'<span class="tag g">'+esc(o.salario)+'</span>':'', o.contrato?'<span class="tag g">'+esc(o.contrato)+'</span>':'', o.jornada?'<span class="tag g">'+esc(o.jornada)+'</span>':'',
+    o.plazo?'<span class="tag">Plazo: '+esc(o.plazo)+'</span>':''].join('');
+  const mail=o.email?'<button class="btn" data-act="mail" data-id="'+esc(o.id)+'">Enviar CV por correo</button>':'';
+  const ask=pending&&pending.id===o.id?'<div class="prompt"><span>¿Has completado el envío?</span><button class="btn" data-act="yes" data-id="'+esc(o.id)+'">Sí, marcar como enviado</button><button class="btn" data-act="no" data-id="'+esc(o.id)+'">Todavía no</button></div>':'';
+  return '<article class="card'+(s.cv||s.opt?' done':'')+(s.desc?' off':'')+'">'+
+   '<div><h3>'+(u?'<a href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(o.titulo)+'</a>':esc(o.titulo))+'</h3>'+
+   '<div class="sub">'+esc(o.empresa)+' · '+esc(o.localidad)+(o.fecha?' · publicada '+fmt(o.fecha):'')+'</div>'+
+   '<div class="tags">'+tags+'</div><p class="desc">'+esc(o.descripcion)+'</p>'+
+   '<div class="acts">'+(u?'<a class="btn pri" href="'+esc(u)+'" target="_blank" rel="noopener" data-act="open" data-id="'+esc(o.id)+'">'+(o.tipo==='publica'?'Ver convocatoria':'Postular en la web')+'</a>':'')+mail+
+   '<button class="btn" data-act="desc" data-id="'+esc(o.id)+'">'+(s.desc?'Recuperar':'Descartar')+'</button></div>'+
+   (o.email?'<div class="mail">Correo de la oferta: '+esc(o.email)+' <button class="btn chip" data-act="copy" data-id="'+esc(o.id)+'">Copiar correo y mensaje</button></div>':'')+ask+'</div>'+
+   '<div class="check">'+
+   '<label class="tick'+(s.cv?' on':'')+'"><input type="checkbox" data-f="cv" data-id="'+esc(o.id)+'"'+(s.cv?' checked':'')+'><span>CV enviado<small>'+(s.cvF?'el '+fmt(s.cvF):'pendiente')+'</small></span></label>'+
+   '<label class="tick'+(s.opt?' on':'')+'"><input type="checkbox" data-f="opt" data-id="'+esc(o.id)+'"'+(s.opt?' checked':'')+'><span>He optado / inscrito<small>'+(s.optF?'el '+fmt(s.optF):'pendiente')+'</small></span></label>'+
+   '<details class="notes"'+(s.notas?' open':'')+'><summary>Notas</summary><textarea data-n="'+esc(o.id)+'" aria-label="Notas">'+esc(s.notas||'')+'</textarea></details>'+
+   '</div></article>';
+}
+async function save(id,patch){
+  const next=Object.assign({},state(id),patch); ES[id]=next; render();
+  if(!db){$('#status').textContent='El checklist no está conectado: el cambio no se ha guardado.';return}
+  const row={id,cv:!!next.cv,cv_fecha:next.cvF||null,opt:!!next.opt,opt_fecha:next.optF||null,descartada:!!next.desc,notas:next.notas||'',updated_at:new Date().toISOString()};
+  const {error}=await db.from('estado').upsert(row);
+  if(error)$('#status').textContent='No se pudo guardar el cambio. Revisa la conexión e inténtalo de nuevo.';
+}
+function msgFor(o){const p=PERF;const ref=o.id.startsWith('emcan-')?' (ref. '+o.id.slice(6)+', publicada en EMCAN)':'';
+  return (p.msg||DEF_MSG).replace(/\{puesto\}/g,o.titulo).replace(/\{empresa\}/g,o.empresa).replace(/\{ref\}/g,ref).replace(/\{nombre\}/g,p.nombre||'').replace(/\{telefono\}/g,p.tel||'')+(p.cv?'\n\nCurrículum: '+p.cv:'')}
+function subj(o){return 'Candidatura: '+o.titulo+(o.id.startsWith('emcan-')?' – Ref. '+o.id.slice(6):'')}
+
+document.addEventListener('click',async e=>{
+  const b=e.target.closest('[data-act]'); if(b){const id=b.dataset.id,o=OF[id],a=b.dataset.act;
+    if(a==='open'){pending={id,k:'web'};setTimeout(render,50)}
+    if(a==='mail'&&o){location.href='mailto:'+encodeURIComponent(o.email)+'?subject='+encodeURIComponent(subj(o))+'&body='+encodeURIComponent(msgFor(o));pending={id,k:'mail'};render()}
+    if(a==='copy'&&o){try{await navigator.clipboard.writeText('Para: '+o.email+'\nAsunto: '+subj(o)+'\n\n'+msgFor(o));b.textContent='Copiado'}catch(_){b.textContent='No se pudo copiar'}}
+    if(a==='yes'){const k=pending&&pending.k;pending=null;const p={cv:true,cvF:state(id).cvF||today()};if(k==='web'){p.opt=true;p.optF=state(id).optF||today()}save(id,p)}
+    if(a==='no'){pending=null;render()}
+    if(a==='desc')save(id,{desc:!state(id).desc});
+  }
+  const c=e.target.closest('#fEst .chip'); if(c){filt=c.dataset.v;document.querySelectorAll('#fEst .chip').forEach(x=>x.setAttribute('aria-pressed',x===c));render()}
+});
+document.addEventListener('change',e=>{const i=e.target;
+  if(i.dataset.f){const f=i.dataset.f;save(i.dataset.id,{[f]:i.checked,[f+'F']:i.checked?today():''})}
+  if(i.dataset.n!==undefined&&i.dataset.n){if((state(i.dataset.n).notas||'')!==i.value)save(i.dataset.n,{notas:i.value})}
+  if(i.id==='fCat'||i.id==='fSrc')render()});
+$('#q').addEventListener('input',render);
+$('#pf').addEventListener('submit',async e=>{e.preventDefault();
+  const p={nombre:$('#pNom').value.trim(),tel:$('#pTel').value.trim(),email:$('#pMail').value.trim(),cv:safeUrl($('#pCv').value.trim()),msg:$('#pMsg').value||DEF_MSG};
+  PERF=p; if(!db){$('#pOk').textContent='No se pudo guardar: sin conexión.';return}
+  const {error}=await db.from('perfil').upsert({id:1,nombre:p.nombre,telefono:p.tel,email:p.email,cv_url:p.cv,mensaje:p.msg});
+  $('#pOk').textContent=error?'No se pudo guardar.':'Guardado.'});
+function fillPerfil(){$('#pNom').value=PERF.nombre||'';$('#pTel').value=PERF.tel||'';$('#pMail').value=PERF.email||'';$('#pCv').value=PERF.cv||'';$('#pMsg').value=PERF.msg||DEF_MSG}
+fillPerfil(); render();
+
+(async()=>{
+  const timer=setTimeout(()=>{if(!loaded)$('#status').textContent='Las ofertas tardan en cargar; puede que la conexión sea lenta.'},10000);
+  try{const r=await fetch('ofertas.json?v='+Date.now());const j=await r.json();OF={};(j.ofertas||[]).forEach(o=>{OF[o.id]=o});META={ultima:j.actualizado,resumen:j.resumen};loaded=true;clearTimeout(timer);
+    $('#status').textContent='Última actualización: '+fmt(META.ultima)+(META.resumen?' · '+META.resumen:'');cats();render()}
+  catch(e){clearTimeout(timer);$('#status').textContent='No se pudieron cargar las ofertas.'}
+  const C=window.PORTAL_CONFIG||{};
+  if(!window.supabase||!C.supabaseUrl||!C.supabaseKey){$('#status').textContent+=' · El checklist no está conectado.';return}
+  db=window.supabase.createClient(C.supabaseUrl,C.supabaseKey,{auth:{persistSession:false}});
+  const load=async()=>{const {data,error}=await db.from('estado').select('*');if(error){$('#status').textContent+=' · No se pudo leer el checklist.';return}
+    ES={};(data||[]).forEach(r=>{ES[r.id]={cv:r.cv,cvF:r.cv_fecha||'',opt:r.opt,optF:r.opt_fecha||'',desc:r.descartada,notas:r.notas||''}});render()};
+  await load();
+  const p=await db.from('perfil').select('*').eq('id',1).maybeSingle();
+  if(p.data){PERF={nombre:p.data.nombre||'',tel:p.data.telefono||'',email:p.data.email||'',cv:p.data.cv_url||'',msg:p.data.mensaje||''};if(!$('#perfil').open)fillPerfil()}
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
+})();
+}
+</script>
+</body>
+</html>
