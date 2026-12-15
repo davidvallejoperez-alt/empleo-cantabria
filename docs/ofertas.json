@@ -1,8 +1,8 @@
 {
- "actualizado": "2026-12-14",
- "resumen": "0 nuevas hoy · 30 activas",
+ "actualizado": "2026-12-15",
+ "resumen": "1 nuevas hoy · 31 activas",
  "registro": [
-  "EMCAN: 0",
+  "EMCAN: 1",
   "InfoJobs administrativo: página sin ofertas (posible bloqueo)",
   "InfoJobs auxiliar-administrativo: página sin ofertas (posible bloqueo)",
   "InfoJobs recepcionista: página sin ofertas (posible bloqueo)",
@@ -15,6 +15,26 @@
   "BOE: 0"
  ],
  "ofertas": [
+  {
+   "id": "emcan-062026003897",
+   "titulo": "1 especialista de atención al cliente y soporte internacional",
+   "empresa": "Oferta del Servicio Cántabro de Empleo",
+   "localidad": "Santander",
+   "url": "https://empleacantabria.es/ofertas-cantabria/-/oferta/062026003897",
+   "fecha": "2026-12-14",
+   "contrato": "",
+   "jornada": "",
+   "salario": "",
+   "descripcion": "Agencia tecnológica y consultora informática, ubicada en santander, precisa in corporar a su plantilla una persona para participar en proyectos tecnológicos de ámbito internacional, prestando servicios de atención al cliente, gestión d e proveedores y soporte funcional de plataformas digitales. es imprescindible dominio de ingés y francés tanto hablado como escrito. valorable nivel medio d e…",
+   "categoria": "Administrativo",
+   "fuente": "EMCAN",
+   "tipo": "privada",
+   "email": "rrhh@viavox.com.indicandoenelasuntoelpuestoalqueoptayelnúmerodeoferta3897",
+   "plazo": "",
+   "anadida": "2026-12-15",
+   "activa": true,
+   "visto": "2026-12-15"
+  },
   {
    "id": "ij-e6cef75f0f45cdab89950611d666d4",
    "titulo": "Administrativo/a",
