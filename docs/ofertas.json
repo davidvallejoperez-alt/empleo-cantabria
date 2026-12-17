@@ -1,6 +1,6 @@
 {
- "actualizado": "2026-12-16",
- "resumen": "0 nuevas hoy · 31 activas",
+ "actualizado": "2026-12-17",
+ "resumen": "1 nuevas hoy · 32 activas",
  "registro": [
   "EMCAN: 1",
   "InfoJobs administrativo: página sin ofertas (posible bloqueo)",
@@ -12,9 +12,29 @@
   "InfoJobs gestor-documental: página sin ofertas (posible bloqueo)",
   "InfoJobs reprografia: página sin ofertas (posible bloqueo)",
   "InfoJobs salud-ambiental: página sin ofertas (posible bloqueo)",
-  "BOE: 0"
+  "BOE: 1"
  ],
  "ofertas": [
+  {
+   "id": "boe-BOE-A-2026-26432",
+   "titulo": "Por concurso: Un puesto de Administrativo/a",
+   "empresa": "Ayuntamiento de Bárcena de Cicero",
+   "localidad": "Bárcena de Cicero",
+   "url": "https://www.boe.es/boe/dias/2026/12/17/pdfs/BOE-A-2026-26432.pdf",
+   "fecha": "2026-12-17",
+   "contrato": "Empleo público",
+   "jornada": "",
+   "salario": "",
+   "descripcion": "En el «Boletín Oficial de Cantabria» número 226, de 24 de noviembre de 2026, se han publicado las bases que han de regir la convocatoria para proveer por concurso: Un puesto de Administrativo/a, perteneciente a la escala de Administración General, subescala Administrativa. El plazo de presentación de solicitudes será de quince días hábiles a contar desde el siguiente al de la publicación de esta…",
+   "categoria": "Empleo público",
+   "fuente": "BOE / BOC",
+   "tipo": "publica",
+   "email": "",
+   "plazo": "Ver anuncio",
+   "anadida": "2026-12-17",
+   "activa": true,
+   "visto": "2026-12-17"
+  },
   {
    "id": "emcan-062026003897",
    "titulo": "1 especialista de atención al cliente y soporte internacional",
@@ -33,7 +53,7 @@
    "plazo": "",
    "anadida": "2026-12-15",
    "activa": true,
-   "visto": "2026-12-16"
+   "visto": "2026-12-17"
   },
   {
    "id": "ij-e6cef75f0f45cdab89950611d666d4",
